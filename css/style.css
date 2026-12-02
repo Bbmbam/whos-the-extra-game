@@ -58,6 +58,13 @@ body {
     margin-bottom: 2.5rem;
 }
 
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 250px;
+}
+
 .btn-primary {
     background-color: #512da8;
     color: white;
@@ -73,7 +80,32 @@ body {
     background-color: #673ab7;
 }
 
-/* Opening Scene Styles */
+.btn-secondary {
+    background-color: #2c2c35;
+    color: #7a6b8c;
+    border: 1px solid #4a3b5c;
+    padding: 0.8rem 2rem;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    cursor: not-allowed;
+}
+
+.btn-skip {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: transparent;
+    border: 1px solid #9575cd;
+    color: #9575cd;
+    padding: 0.4rem 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.btn-skip:hover {
+    background: rgba(149, 117, 205, 0.1);
+}
+
+/* Opening Scene */
 #opening-scene-box {
     width: 80%;
     max-width: 800px;
@@ -102,7 +134,6 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
 }
 
 #speaker-name {
@@ -115,6 +146,58 @@ body {
 #dialogue-text {
     font-size: 1.2rem;
     line-height: 1.6;
+}
+
+/* Character Selection Grid */
+.section-title {
+    font-size: 2rem;
+    color: #d1c4e9;
+    margin-bottom: 0.3rem;
+}
+
+.section-subtitle {
+    color: #9575cd;
+    margin-bottom: 1.5rem;
+}
+
+.char-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    width: 90%;
+    max-width: 1000px;
+    margin-bottom: 1.5rem;
+}
+
+.char-card {
+    background-color: #1e1e2d;
+    border: 2px solid #3f3f59;
+    border-radius: 8px;
+    padding: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+}
+
+.char-card:hover {
+    border-color: #9575cd;
+    transform: translateY(-3px);
+}
+
+.char-card.selected {
+    border-color: #ffb74d;
+    background-color: #2a2538;
+}
+
+.char-card h3 {
+    font-size: 1.1rem;
+    color: #fff;
+    margin-bottom: 0.3rem;
+}
+
+.char-card p {
+    font-size: 0.85rem;
+    color: #b39ddb;
 }
 
 #hud-bar {
