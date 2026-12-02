@@ -2,7 +2,6 @@ import { supabaseClient } from './supabaseClient.js';
 
 class GameManager {
     constructor() {
-        console.log("GameManager constructor called.");
         this.dialogueIndex = 0;
         this.selectedCharacter = null;
         
@@ -17,67 +16,49 @@ class GameManager {
         ];
 
         this.openingScript = [
-            { speaker: "??? — คนที่ 1", text: "ทุกคนเคยสงสัยไหม ทำไมเวลาอ่านนิยายสยองขวัญ หรือฟังเรื่องผี พอถึงช่วงที่ต้องนับจำนวนคน จำนวนคนในกลุ่มถึงเกินขึ้นมาโดยไม่มีใครสังเกต?" },
-            { speaker: "??? — คนที่ 2", text: "นั่นสิครับ ปกติแล้วเวลาไปไหนมาไหน ทุกคนต้องจำเพื่อนที่ไปด้วยได้อยู่แล้วไหม หรือทุกคนในกลุ่มความจำเสื่อมชั่วขณะ เป็นโรคจำหน้าไม่ได้กันนะ อย่างพวกเรา 6 คนอยู่ด้วยกัน จะมีใครเกินมาได้ยังไงล่ะ" },
-            { speaker: "??? — คนที่ 3", text: "ก็เพราะที่เกินมาเป็นผีไง ผีอะ" },
-            { speaker: "??? — คนที่ 4", text: "พูดงั้นยิ่งแปลกนะ จะโผล่มานับเลขหลอกทำไม โผล่มาทำอย่างอื่นเลยไม่ดีกว่าเหรอ" },
-            { speaker: "??? — คนที่ 5", text: "ช่วงนั้นพลังอาจจะอ่อนก็ได้ แบบต้องโผล่มาใกล้มนุษย์เพื่อดูดพลังก่อนงี้ไง" },
-            { speaker: "??? — คนที่ 6", text: "ไม่รู้จักการสร้างฉากดึงดูดอารมณ์คนดูหรือไง ฉากแบบนี้พบได้บ่อยจะตาย" },
-            { speaker: "ผู้เล่น", text: "นั่นสิ ปกติพวกเรื่องลี้ลับก็ต้องไม่มีตรรกะถึงจะเป็นเรื่องลี้ลับไง พวกเราหกคนมาเข้าเรื่องประชุมชมรมกันเถอะ" },
-            { speaker: "??? — เสียงที่ไม่ทราบตำแหน่ง", text: "นี่ เดี๋ยวก่อนสิ... พวกเราอยู่กัน 7 คนไม่ใช่เหรอ?" }
+            { speaker: "???", text: "ทุกคนเคยสงสัยไหม ทำไมเวลาอ่านนิยายสยองขวัญ ฟังเรื่องผี พอถึงช่วงที่ต้องนับจำนวนคน จำนวนคนในกลุ่มถึงเกินขึ้นมาโดยไม่มีใครสังเกต?" },
+            { speaker: "???", text: "นั่นสิครับ ปกติแล้วตอนไปไหนมาไหน ทุกคนต้องจำเพื่อนที่ไปด้วยได้อยู่แล้วไหม หรือทุกคนในกลุ่มความจำเสื่อมชั่วขณะ เป็นโรคจำหน้าไม่ได้กันนะ อย่างพวกเรา 6 คนอยู่ด้วยกัน จะมีใครเกินมาได้ยังไงล่ะ" },
+            { speaker: "???", text: "ก็เพราะที่เกินมาเป็นผีไง ผีอะ" },
+            { speaker: "???", text: "พูดงั้นยิ่งแปลกนะ จะโผล่มานับเลขหลอกทำไม ใช้พลังจัดการทุกคนเลยก็จบ" },
+            { speaker: "???", text: "ช่วงนั้นพลังอาจจะอ่อนก็ได้ แบบต้องโผล่มาใกล้มนุษย์ดูดพลังก่อนงี้ไง" },
+            { speaker: "???", text: "พวกนายไม่รู้จักการสร้างฉากดึงดูดอารมณ์คนดูหรือไง ฉากนับเลขเค้าสร้างม้าบิ้วก่อนเข้าไคล์แม็กไง" },
+            { speaker: "เรา", text: "นั่นสิ ปกติพวกเรื่องลี้ลับก็ต้องไม่มีตรรกะถึงจะเป็นเรื่องลี้ลับไง พวกเราหกคนมาเข้าเรื่องประชุมชมรมกันเถอะ" },
+            { speaker: "???", text: "นี่ เดี๋ยวก่อนสิ... พวกเราอยู่กัน 7 คนไม่ใช่เหรอ?" }
         ];
     }
 
     init() {
-        console.log("GameManager init started.");
         this.initEventListeners();
         this.renderCharacterGrid();
-        this.showScreen('screen-menu'); // บังคับแสดงหน้าเมนูตอนเริ่มต้น
+        this.showScreen('screen-menu');
     }
 
     initEventListeners() {
-        const btnNewGame = document.getElementById('btn-new-game');
-        if (btnNewGame) {
-            btnNewGame.addEventListener('click', () => {
-                console.log("Button clicked: btn-new-game");
-                this.dialogueIndex = 0;
-                this.showScreen('screen-opening');
-                this.renderDialogue();
-            });
-        } else {
-            console.error("Not found: btn-new-game");
-        }
+        document.getElementById('btn-new-game').addEventListener('click', () => {
+            this.dialogueIndex = 0;
+            document.getElementById('creepy-eyes').classList.add('hidden');
+            this.showScreen('screen-opening');
+            this.renderDialogue();
+        });
 
-        const btnSkip = document.getElementById('btn-skip');
-        if (btnSkip) {
-            btnSkip.addEventListener('click', () => {
-                console.log("Button clicked: btn-skip");
-                this.showScreen('screen-char-select');
-            });
-        }
+        document.getElementById('btn-skip').addEventListener('click', () => {
+            this.showScreen('screen-char-select');
+        });
 
-        const btnNext = document.getElementById('btn-next-dialogue');
-        if (btnNext) {
-            btnNext.addEventListener('click', () => {
-                console.log("Button clicked: btn-next-dialogue");
-                this.advanceDialogue();
-            });
-        }
+        // คลิกที่กล่องบทสนทนาเพื่อไปประโยคถัดไป
+        document.getElementById('dialogue-box-vn').addEventListener('click', () => {
+            this.advanceDialogue();
+        });
 
-        const btnConfirm = document.getElementById('btn-confirm-char');
-        if (btnConfirm) {
-            btnConfirm.addEventListener('click', () => {
-                if (this.selectedCharacter) {
-                    console.log("Button clicked: btn-confirm-char", this.selectedCharacter.name);
-                    this.showScreen('screen-game');
-                    this.loadGameSession();
-                }
-            });
-        }
+        document.getElementById('btn-confirm-char').addEventListener('click', () => {
+            if (this.selectedCharacter) {
+                this.showScreen('screen-game');
+                this.loadGameSession();
+            }
+        });
     }
 
     showScreen(screenId) {
-        console.log("Switching to screen:", screenId);
         const screens = ['screen-menu', 'screen-opening', 'screen-char-select', 'screen-game'];
         screens.forEach(id => {
             const el = document.getElementById(id);
@@ -96,15 +77,15 @@ class GameManager {
     renderDialogue() {
         const speakerEl = document.getElementById('speaker-name');
         const textEl = document.getElementById('dialogue-text');
-        const nextBtn = document.getElementById('btn-next-dialogue');
 
         if (this.dialogueIndex < this.openingScript.length) {
             const currentLine = this.openingScript[this.dialogueIndex];
             if (speakerEl) speakerEl.textContent = currentLine.speaker;
             if (textEl) textEl.textContent = currentLine.text;
-            
-            if (this.dialogueIndex === this.openingScript.length - 1 && nextBtn) {
-                nextBtn.textContent = "ความเงียบโรยตัว...";
+
+            // ถ้าเป็นประโยคสุดท้าย ให้แสดงดวงตากะพริบจ้องมอง
+            if (this.dialogueIndex === this.openingScript.length - 1) {
+                document.getElementById('creepy-eyes').classList.remove('hidden');
             }
         }
     }
@@ -114,6 +95,8 @@ class GameManager {
         if (this.dialogueIndex < this.openingScript.length) {
             this.renderDialogue();
         } else {
+            // จบประโยคสุดท้าย เทียนดับแล้วตัดเข้าหน้าเลือกตัวละคร
+            document.getElementById('creepy-eyes').classList.add('hidden');
             this.showScreen('screen-char-select');
         }
     }
@@ -128,7 +111,7 @@ class GameManager {
             card.className = 'char-card';
             card.innerHTML = `
                 <h3>${char.name}</h3>
-                <p><strong>${char.role}</strong></5>
+                <p><strong>${char.role}</strong></p>
                 <p>${char.desc}</p>
             `;
             card.addEventListener('click', () => {
@@ -155,7 +138,6 @@ class GameManager {
     }
 }
 
-// รอให้หน้าเว็บโหลดโครงสร้าง HTML เสร็จสมบูรณ์ก่อนรันเกม
 window.addEventListener('DOMContentLoaded', () => {
     window.game = new GameManager();
     window.game.init();
