@@ -1,6 +1,6 @@
 // แทนที่ค่าด้วย Project URL และ Anon Key จาก Supabase Dashboard ของคุณ
-const SUPABASE_URL = 'YOUR_SUPABASE_URL_HERE';
-const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY_HERE';
+const SUPABASE_URL = 'https://tbojvzrdderrrzpsdmfx.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_d8CILLKsr8WGUNAxfLh5dw_gzEDdn1X';
 
 let supabaseClient = null;
 
