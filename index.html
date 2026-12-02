@@ -10,7 +10,7 @@
 <body>
     <div id="game-container">
         
-        <!-- 1. หน้าเมนูหลัก (Main Menu) -->
+        <!-- 1. หน้าเมนูหลัก -->
         <div id="screen-menu" class="screen active">
             <h1 class="game-title">WHO'S THE EXTRA?</h1>
             <p class="game-subtitle">ใครกันที่เกินมา?</p>
@@ -20,30 +20,45 @@
             </div>
         </div>
 
-        <!-- 2. หน้าฉากเปิดเรื่อง (Opening Scene) -->
+        <!-- 2. หน้าฉากเปิดเรื่อง (Visual Novel Style) -->
         <div id="screen-opening" class="screen hidden">
             <button id="btn-skip" class="btn-skip">ข้ามฉากเปิด ≫</button>
-            <div id="opening-scene-box">
-                <div id="scene-description" class="scene-desc">ห้องชมรมเรื่องลึกลับ เวลา 16:00 น. เทียนเล่มหนึ่งส่องแสงสลัวท่ามกลางเงาของนักเรียน 6 คน...</div>
-                <div id="dialogue-box">
-                    <span id="speaker-name">???</span>
-                    <p id="dialogue-text">คลิกเพื่อเริ่มฟังการสนทนา...</p>
+            
+            <!-- ฉากภาพประกอบห้องชมรมยามบ่าย (จำลองด้วย Text/Graphic) -->
+            <div id="visual-scene">
+                <div id="blackboard">ชมรมเรื่องลึกลับ</div>
+                <div id="shadow-group">
+                    <div class="shadow-figure"></div>
+                    <div class="shadow-figure"></div>
+                    <div class="shadow-figure candle-center">🕯️</div>
+                    <div class="shadow-figure"></div>
+                    <div class="shadow-figure"></div>
+                    <div class="shadow-figure"></div>
                 </div>
-                <button id="btn-next-dialogue" class="btn-primary">คลิกเพื่อสนทนาต่อ</button>
+                <!-- ดวงตาที่จะโผล่มาตอนประโยคสุดท้าย -->
+                <div id="creepy-eyes" class="hidden">
+                    <span class="eye">👁️</span>
+                    <span class="eye">👁️</span>
+                </div>
+            </div>
+
+            <!-- กล่องข้อความบทสนทนา -->
+            <div id="dialogue-box-vn">
+                <div id="speaker-name">???</div>
+                <p id="dialogue-text">คลิกเพื่อเริ่มฟังการสนทนา...</p>
+                <div class="click-hint">คลิกเพื่อไปต่อ ▼</div>
             </div>
         </div>
 
-        <!-- 3. หน้าจอเลือกตัวละคร (Character Selection) -->
+        <!-- 3. หน้าจอเลือกตัวละคร -->
         <div id="screen-char-select" class="screen hidden">
             <h2 class="section-title">เลือกตัวละครของคุณ</h2>
             <p class="section-subtitle">เลือก 1 ใน 7 สมาชิกเพื่อเริ่มต้นการสืบสวน</p>
-            <div id="character-grid" class="char-grid">
-                <!-- ข้อมูลตัวละครจะถูกสร้างด้วย JavaScript -->
-            </div>
+            <div id="character-grid" class="char-grid"></div>
             <button id="btn-confirm-char" class="btn-primary" disabled>ยืนยันตัวละคร</button>
         </div>
 
-        <!-- 4. หน้าจอเกมหลัก / สืบสวน (Game Play) -->
+        <!-- 4. หน้าจอเกมหลัก -->
         <div id="screen-game" class="screen hidden">
             <div id="hud-bar">
                 <span id="hud-energy">พลังงาน: 100/100</span>
