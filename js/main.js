@@ -2,8 +2,7 @@ import { supabaseClient } from './supabaseClient.js';
 
 class GameManager {
     constructor() {
-        console.log("GameManager initializing...");
-        this.currentState = 'MENU';
+        console.log("GameManager constructor called.");
         this.dialogueIndex = 0;
         this.selectedCharacter = null;
         
@@ -27,34 +26,40 @@ class GameManager {
             { speaker: "ผู้เล่น", text: "นั่นสิ ปกติพวกเรื่องลี้ลับก็ต้องไม่มีตรรกะถึงจะเป็นเรื่องลี้ลับไง พวกเราหกคนมาเข้าเรื่องประชุมชมรมกันเถอะ" },
             { speaker: "??? — เสียงที่ไม่ทราบตำแหน่ง", text: "นี่ เดี๋ยวก่อนสิ... พวกเราอยู่กัน 7 คนไม่ใช่เหรอ?" }
         ];
+    }
 
+    init() {
+        console.log("GameManager init started.");
         this.initEventListeners();
         this.renderCharacterGrid();
+        this.showScreen('screen-menu'); // บังคับแสดงหน้าเมนูตอนเริ่มต้น
     }
 
     initEventListeners() {
         const btnNewGame = document.getElementById('btn-new-game');
         if (btnNewGame) {
             btnNewGame.addEventListener('click', () => {
-                console.log("Clicked: เริ่มเกมใหม่");
-                this.transitionTo('OPENING');
+                console.log("Button clicked: btn-new-game");
+                this.dialogueIndex = 0;
+                this.showScreen('screen-opening');
+                this.renderDialogue();
             });
         } else {
-            console.error("Error: btn-new-game not found!");
+            console.error("Not found: btn-new-game");
         }
 
         const btnSkip = document.getElementById('btn-skip');
         if (btnSkip) {
             btnSkip.addEventListener('click', () => {
-                console.log("Clicked: ข้ามฉากเปิด");
-                this.transitionTo('CHAR_SELECT');
+                console.log("Button clicked: btn-skip");
+                this.showScreen('screen-char-select');
             });
         }
 
         const btnNext = document.getElementById('btn-next-dialogue');
         if (btnNext) {
             btnNext.addEventListener('click', () => {
-                console.log("Clicked: สนทนาต่อ");
+                console.log("Button clicked: btn-next-dialogue");
                 this.advanceDialogue();
             });
         }
@@ -63,38 +68,29 @@ class GameManager {
         if (btnConfirm) {
             btnConfirm.addEventListener('click', () => {
                 if (this.selectedCharacter) {
-                    console.log("Clicked: ยืนยันตัวละคร", this.selectedCharacter.name);
-                    this.transitionTo('GAME');
+                    console.log("Button clicked: btn-confirm-char", this.selectedCharacter.name);
+                    this.showScreen('screen-game');
+                    this.loadGameSession();
                 }
             });
         }
     }
 
-    transitionTo(stateName) {
-        console.log("Transitioning to state:", stateName);
-        this.currentState = stateName;
-        
-        const screens = {
-            'MENU': document.getElementById('screen-menu'),
-            'OPENING': document.getElementById('screen-opening'),
-            'CHAR_SELECT': document.getElementById('screen-char-select'),
-            'GAME': document.getElementById('screen-game')
-        };
-
-        // ซ่อนทุกจอ
-        Object.values(screens).forEach(screen => {
-            if (screen) screen.classList.add('hidden');
+    showScreen(screenId) {
+        console.log("Switching to screen:", screenId);
+        const screens = ['screen-menu', 'screen-opening', 'screen-char-select', 'screen-game'];
+        screens.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                if (id === screenId) {
+                    el.classList.remove('hidden');
+                    el.style.display = 'flex';
+                } else {
+                    el.classList.add('hidden');
+                    el.style.display = 'none';
+                }
+            }
         });
-
-        // แสดงจอที่เลือก
-        if (screens[stateName]) {
-            screens[stateName].classList.remove('hidden');
-        }
-
-        if (stateName === 'OPENING') {
-            this.dialogueIndex = 0;
-            this.renderDialogue();
-        }
     }
 
     renderDialogue() {
@@ -118,7 +114,7 @@ class GameManager {
         if (this.dialogueIndex < this.openingScript.length) {
             this.renderDialogue();
         } else {
-            this.transitionTo('CHAR_SELECT');
+            this.showScreen('screen-char-select');
         }
     }
 
@@ -132,7 +128,7 @@ class GameManager {
             card.className = 'char-card';
             card.innerHTML = `
                 <h3>${char.name}</h3>
-                <p><strong>${char.role}</strong></p>
+                <p><strong>${char.role}</strong></5>
                 <p>${char.desc}</p>
             `;
             card.addEventListener('click', () => {
@@ -159,5 +155,8 @@ class GameManager {
     }
 }
 
-// รัน GameManager ทันทีเมื่อโหลดสคริปต์ (เนื่องจาก type="module" มีคุณสมบัติ defer ในตัว)
-window.game = new GameManager();
+// รอให้หน้าเว็บโหลดโครงสร้าง HTML เสร็จสมบูรณ์ก่อนรันเกม
+window.addEventListener('DOMContentLoaded', () => {
+    window.game = new GameManager();
+    window.game.init();
+});
