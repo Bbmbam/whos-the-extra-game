@@ -9,15 +9,20 @@
 </head>
 <body>
     <div id="game-container">
-        <!-- หน้าจอ Title Screen -->
-        <div id="screen-title" class="screen active">
+        
+        <!-- 1. หน้าเมนูหลัก (Main Menu) -->
+        <div id="screen-menu" class="screen active">
             <h1 class="game-title">WHO'S THE EXTRA?</h1>
             <p class="game-subtitle">ใครกันที่เกินมา?</p>
-            <button id="btn-start" class="btn-primary">เริ่มเกม</button>
+            <div class="menu-buttons">
+                <button id="btn-new-game" class="btn-primary">เริ่มเกมใหม่</button>
+                <button id="btn-continue" class="btn-secondary" disabled>เล่นต่อ (เร็วๆ นี้)</button>
+            </div>
         </div>
 
-        <!-- หน้าจอ Opening Scene (บทสนทนาเปิดเรื่อง) -->
+        <!-- 2. หน้าฉากเปิดเรื่อง (Opening Scene) -->
         <div id="screen-opening" class="screen hidden">
+            <button id="btn-skip" class="btn-skip">ข้ามฉากเปิด ≫</button>
             <div id="opening-scene-box">
                 <div id="scene-description" class="scene-desc">ห้องชมรมเรื่องลึกลับ เวลา 16:00 น. เทียนเล่มหนึ่งส่องแสงสลัวท่ามกลางเงาของนักเรียน 6 คน...</div>
                 <div id="dialogue-box">
@@ -28,17 +33,29 @@
             </div>
         </div>
 
-        <!-- หน้าจอเกมหลัก / เลือกตัวละคร (สำหรับพัฒนาในขั้นตอนถัดไป) -->
+        <!-- 3. หน้าจอเลือกตัวละคร (Character Selection) -->
+        <div id="screen-char-select" class="screen hidden">
+            <h2 class="section-title">เลือกตัวละครของคุณ</h2>
+            <p class="section-subtitle">เลือก 1 ใน 7 สมาชิกเพื่อเริ่มต้นการสืบสวน</p>
+            <div id="character-grid" class="char-grid">
+                <!-- ข้อมูลตัวละครจะถูกสร้างด้วย JavaScript -->
+            </div>
+            <button id="btn-confirm-char" class="btn-primary" disabled>ยืนยันตัวละคร</button>
+        </div>
+
+        <!-- 4. หน้าจอเกมหลัก / สืบสวน (Game Play) -->
         <div id="screen-game" class="screen hidden">
             <div id="hud-bar">
                 <span id="hud-energy">พลังงาน: 100/100</span>
                 <span id="hud-time">เวลา: 16:00 น.</span>
+                <span id="hud-player-role">บทบาท: กำลังโหลด...</span>
             </div>
             <div id="game-content">
-                <h2>ยินดีต้อนรับสู่ชมรมเรื่องลึกลับ</h2>
-                <p>เลือกตัวละครและเริ่มสืบสวน...</p>
+                <h2 id="selected-char-display">ยินดีต้อนรับสู่ชมรม</h2>
+                <p>คุณอยู่ในห้องชมรมเรื่องลึกลับ ค้นหาความจริงว่าใครคือคนเกินมา...</p>
             </div>
         </div>
+
     </div>
 
     <script type="module" src="js/main.js"></script>
