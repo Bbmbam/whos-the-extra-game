@@ -2,11 +2,11 @@ import { supabaseClient } from './supabaseClient.js';
 
 class GameManager {
     constructor() {
+        console.log("GameManager initializing...");
         this.currentState = 'MENU';
         this.dialogueIndex = 0;
         this.selectedCharacter = null;
         
-        // ข้อมูลตัวละครทั้ง 7 คน
         this.characters = [
             { id: 'c1', name: 'ธนกฤต (กฤต)', role: 'ประธานชมรม', desc: 'สุขุม เรียนเก่ง เป็นผู้นำ' },
             { id: 'c2', name: 'ปาริมา (มีน)', role: 'รองประธานชมรม', desc: 'ใจเย็น ช่างสังเกต ใส่เสื้อกันหนาว' },
@@ -23,7 +23,7 @@ class GameManager {
             { speaker: "??? — คนที่ 3", text: "ก็เพราะที่เกินมาเป็นผีไง ผีอะ" },
             { speaker: "??? — คนที่ 4", text: "พูดงั้นยิ่งแปลกนะ จะโผล่มานับเลขหลอกทำไม โผล่มาทำอย่างอื่นเลยไม่ดีกว่าเหรอ" },
             { speaker: "??? — คนที่ 5", text: "ช่วงนั้นพลังอาจจะอ่อนก็ได้ แบบต้องโผล่มาใกล้มนุษย์เพื่อดูดพลังก่อนงี้ไง" },
-            { speaker: "??? — คนที่ 6", text: "พวกนายไม่รู้จักการสร้างฉากดึงดูดอารมณ์คนดูหรือไง ไม่ต้องมีเหตุผลขอแค่สร้างอารมณ์ร่วมได้งี้" },
+            { speaker: "??? — คนที่ 6", text: "ไม่รู้จักการสร้างฉากดึงดูดอารมณ์คนดูหรือไง ฉากแบบนี้พบได้บ่อยจะตาย" },
             { speaker: "ผู้เล่น", text: "นั่นสิ ปกติพวกเรื่องลี้ลับก็ต้องไม่มีตรรกะถึงจะเป็นเรื่องลี้ลับไง พวกเราหกคนมาเข้าเรื่องประชุมชมรมกันเถอะ" },
             { speaker: "??? — เสียงที่ไม่ทราบตำแหน่ง", text: "นี่ เดี๋ยวก่อนสิ... พวกเราอยู่กัน 7 คนไม่ใช่เหรอ?" }
         ];
@@ -33,42 +33,67 @@ class GameManager {
     }
 
     initEventListeners() {
-        document.getElementById('btn-new-game').addEventListener('click', () => {
-            this.transitionTo('OPENING');
-        });
+        const btnNewGame = document.getElementById('btn-new-game');
+        if (btnNewGame) {
+            btnNewGame.addEventListener('click', () => {
+                console.log("Clicked: เริ่มเกมใหม่");
+                this.transitionTo('OPENING');
+            });
+        } else {
+            console.error("Error: btn-new-game not found!");
+        }
 
-        document.getElementById('btn-skip').addEventListener('click', () => {
-            this.transitionTo('CHAR_SELECT');
-        });
+        const btnSkip = document.getElementById('btn-skip');
+        if (btnSkip) {
+            btnSkip.addEventListener('click', () => {
+                console.log("Clicked: ข้ามฉากเปิด");
+                this.transitionTo('CHAR_SELECT');
+            });
+        }
 
-        document.getElementById('btn-next-dialogue').addEventListener('click', () => {
-            this.advanceDialogue();
-        });
+        const btnNext = document.getElementById('btn-next-dialogue');
+        if (btnNext) {
+            btnNext.addEventListener('click', () => {
+                console.log("Clicked: สนทนาต่อ");
+                this.advanceDialogue();
+            });
+        }
 
-        document.getElementById('btn-confirm-char').addEventListener('click', () => {
-            if (this.selectedCharacter) {
-                this.transitionTo('GAME');
-            }
-        });
+        const btnConfirm = document.getElementById('btn-confirm-char');
+        if (btnConfirm) {
+            btnConfirm.addEventListener('click', () => {
+                if (this.selectedCharacter) {
+                    console.log("Clicked: ยืนยันตัวละคร", this.selectedCharacter.name);
+                    this.transitionTo('GAME');
+                }
+            });
+        }
     }
 
     transitionTo(stateName) {
+        console.log("Transitioning to state:", stateName);
         this.currentState = stateName;
-        const screens = ['screen-menu', 'screen-opening', 'screen-char-select', 'screen-game'];
         
-        screens.forEach(id => document.getElementById(id).classList.add('hidden'));
+        const screens = {
+            'MENU': document.getElementById('screen-menu'),
+            'OPENING': document.getElementById('screen-opening'),
+            'CHAR_SELECT': document.getElementById('screen-char-select'),
+            'GAME': document.getElementById('screen-game')
+        };
 
-        if (stateName === 'MENU') {
-            document.getElementById('screen-menu').classList.remove('hidden');
-        } else if (stateName === 'OPENING') {
-            document.getElementById('screen-opening').classList.remove('hidden');
+        // ซ่อนทุกจอ
+        Object.values(screens).forEach(screen => {
+            if (screen) screen.classList.add('hidden');
+        });
+
+        // แสดงจอที่เลือก
+        if (screens[stateName]) {
+            screens[stateName].classList.remove('hidden');
+        }
+
+        if (stateName === 'OPENING') {
             this.dialogueIndex = 0;
             this.renderDialogue();
-        } else if (stateName === 'CHAR_SELECT') {
-            document.getElementById('screen-char-select').classList.remove('hidden');
-        } else if (stateName === 'GAME') {
-            document.getElementById('screen-game').classList.remove('hidden');
-            this.loadGameSession();
         }
     }
 
@@ -79,10 +104,10 @@ class GameManager {
 
         if (this.dialogueIndex < this.openingScript.length) {
             const currentLine = this.openingScript[this.dialogueIndex];
-            speakerEl.textContent = currentLine.speaker;
-            textEl.textContent = currentLine.text;
+            if (speakerEl) speakerEl.textContent = currentLine.speaker;
+            if (textEl) textEl.textContent = currentLine.text;
             
-            if (this.dialogueIndex === this.openingScript.length - 1) {
+            if (this.dialogueIndex === this.openingScript.length - 1 && nextBtn) {
                 nextBtn.textContent = "ความเงียบโรยตัว...";
             }
         }
@@ -93,13 +118,13 @@ class GameManager {
         if (this.dialogueIndex < this.openingScript.length) {
             this.renderDialogue();
         } else {
-            // จบฉากเปิดเรื่อง ตัดเข้าหน้าเลือกตัวละคร
             this.transitionTo('CHAR_SELECT');
         }
     }
 
     renderCharacterGrid() {
         const grid = document.getElementById('character-grid');
+        if (!grid) return;
         grid.innerHTML = '';
 
         this.characters.forEach(char => {
@@ -114,7 +139,8 @@ class GameManager {
                 document.querySelectorAll('.char-card').forEach(c => c.classList.remove('selected'));
                 card.classList.add('selected');
                 this.selectedCharacter = char;
-                document.getElementById('btn-confirm-char').removeAttribute('disabled');
+                const confirmBtn = document.getElementById('btn-confirm-char');
+                if (confirmBtn) confirmBtn.removeAttribute('disabled');
             });
             grid.appendChild(card);
         });
@@ -124,11 +150,14 @@ class GameManager {
         const display = document.getElementById('selected-char-display');
         const roleDisplay = document.getElementById('hud-player-role');
         
-        display.textContent = `คุณเล่นเป็น: ${this.selectedCharacter.name} (${this.selectedCharacter.role})`;
-        roleDisplay.textContent = `บทบาทลับ: กำลังสุ่ม...`;
+        if (display && this.selectedCharacter) {
+            display.textContent = `คุณเล่นเป็น: ${this.selectedCharacter.name} (${this.selectedCharacter.role})`;
+        }
+        if (roleDisplay) {
+            roleDisplay.textContent = `บทบาทลับ: กำลังสุ่ม...`;
+        }
     }
 }
 
-window.addEventListener('DOMContentLoaded', () => {
-    window.game = new GameManager();
-});
+// รัน GameManager ทันทีเมื่อโหลดสคริปต์ (เนื่องจาก type="module" มีคุณสมบัติ defer ในตัว)
+window.game = new GameManager();
