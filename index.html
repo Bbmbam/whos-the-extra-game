@@ -5,31 +5,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WHO'S THE EXTRA? | ใครกันที่เกินมา?</title>
     <link rel="stylesheet" href="css/style.css">
-    <!-- โหลด Supabase SDK จาก CDN -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
     <div id="game-container">
-        <!-- หน้าจอ Title Screen / เฟสเริ่มต้น -->
+        <!-- หน้าจอ Title Screen -->
         <div id="screen-title" class="screen active">
             <h1 class="game-title">WHO'S THE EXTRA?</h1>
             <p class="game-subtitle">ใครกันที่เกินมา?</p>
             <button id="btn-start" class="btn-primary">เริ่มเกม</button>
         </div>
 
-        <!-- หน้าจอหลักของเกม (ซ่อนไว้ก่อนจนกว่าจะเริ่มเกม) -->
+        <!-- หน้าจอ Opening Scene (บทสนทนาเปิดเรื่อง) -->
+        <div id="screen-opening" class="screen hidden">
+            <div id="opening-scene-box">
+                <div id="scene-description" class="scene-desc">ห้องชมรมเรื่องลึกลับ เวลา 16:00 น. เทียนเล่มหนึ่งส่องแสงสลัวท่ามกลางเงาของนักเรียน 6 คน...</div>
+                <div id="dialogue-box">
+                    <span id="speaker-name">???</span>
+                    <p id="dialogue-text">คลิกเพื่อเริ่มฟังการสนทนา...</p>
+                </div>
+                <button id="btn-next-dialogue" class="btn-primary">คลิกเพื่อสนทนาต่อ</button>
+            </div>
+        </div>
+
+        <!-- หน้าจอเกมหลัก / เลือกตัวละคร (สำหรับพัฒนาในขั้นตอนถัดไป) -->
         <div id="screen-game" class="screen hidden">
             <div id="hud-bar">
                 <span id="hud-energy">พลังงาน: 100/100</span>
                 <span id="hud-time">เวลา: 16:00 น.</span>
             </div>
             <div id="game-content">
-                <p>กำลังโหลดข้อมูลห้องชมรม...</p>
+                <h2>ยินดีต้อนรับสู่ชมรมเรื่องลึกลับ</h2>
+                <p>เลือกตัวละครและเริ่มสืบสวน...</p>
             </div>
         </div>
     </div>
 
-    <!-- Script โหลดระบบ -->
     <script type="module" src="js/main.js"></script>
 </body>
 </html>
